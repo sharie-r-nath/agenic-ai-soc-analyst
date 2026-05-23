@@ -1,0 +1,7 @@
+streamlit
+pandas
+openpyxl
+python-dotenv
+scikit-learn
+langchain-ollama
+langgraph

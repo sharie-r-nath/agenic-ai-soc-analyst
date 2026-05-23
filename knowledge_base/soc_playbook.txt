@@ -1,0 +1,256 @@
+
+Enhanced Generic SOC Playbook with MITRE ATT&CK Mapping
+
+------------------------------------------------------------
+Incident Type: Credential Compromise
+------------------------------------------------------------
+
+If multiple failed logins are followed by successful authentication, VPN retry activity, or impossible travel alerts, classify as a potential credential compromise incident.
+
+MITRE ATT&CK Mapping
+- T1078 – Valid Accounts
+- T1110 – Brute Force
+- T1110.003 – Password Spraying
+
+Severity
+- Medium → Multiple failed logins
+- High → Successful login after failures
+- Critical → Impossible travel or MFA bypass
+
+Common Indicators
+- Multiple failed login attempts
+- Login from unusual geolocation
+- VPN access from TOR/proxy IPs
+- Simultaneous logins from different countries
+- Disabled MFA attempts
+
+Log Sources
+- VPN Logs
+- Active Directory
+- Identity Provider Logs
+- Azure AD / Okta
+- SIEM Correlation Alerts
+
+SOC Actions
+- Reset user password immediately
+- Revoke active sessions/tokens
+- Validate MFA enrollment
+- Review authentication timeline
+- Block malicious source IPs
+- Review impossible travel alerts
+- Escalate to Tier-2 SOC if persistence suspected
+
+------------------------------------------------------------
+Incident Type: PowerShell Execution
+------------------------------------------------------------
+
+Suspicious PowerShell execution, encoded commands, hidden execution, or obfuscated scripts may indicate malicious activity or attacker execution.
+
+MITRE ATT&CK Mapping
+- T1059.001 – PowerShell
+- T1027 – Obfuscated Files or Information
+
+Severity
+- Medium → Standard PowerShell execution
+- High → Encoded or hidden PowerShell
+- Critical → PowerShell spawning network connections
+
+Common Indicators
+- powershell.exe -enc
+- Invoke-Expression (IEX)
+- DownloadString
+- Base64 encoded payloads
+- PowerShell spawned from Office applications
+
+Log Sources
+- Windows Event ID 4104
+- Sysmon Event ID 1
+- EDR Telemetry
+- PowerShell Operational Logs
+
+SOC Actions
+- Review PowerShell command history
+- Analyze process tree and parent process
+- Isolate endpoint if malicious
+- Check scheduled tasks and registry persistence
+- Review lateral movement indicators
+- Escalate if credential dumping detected
+
+------------------------------------------------------------
+Incident Type: Command and Control Traffic
+------------------------------------------------------------
+
+Outbound communication to suspicious domains, malicious IPs, or beaconing infrastructure may indicate active attacker command and control communication.
+
+MITRE ATT&CK Mapping
+- T1071.001 – Web Protocols
+- T1105 – Ingress Tool Transfer
+
+Severity
+- High → Suspicious outbound connection
+- Critical → Known malicious C2 infrastructure
+
+Common Indicators
+- Repeated beaconing intervals
+- Connections to known malicious domains
+- Unusual DNS requests
+- HTTP POST requests to unknown endpoints
+- Encrypted outbound traffic anomalies
+
+Log Sources
+- Firewall Logs
+- Proxy Logs
+- DNS Logs
+- NDR/XDR Platforms
+- NetFlow Data
+
+SOC Actions
+- Block malicious IP/domain immediately
+- Isolate affected host
+- Capture volatile memory if possible
+- Collect endpoint and network logs
+- Review persistence mechanisms
+- Escalate immediately to Incident Response
+
+------------------------------------------------------------
+Incident Type: Database Access Anomaly
+------------------------------------------------------------
+
+Abnormal database access patterns, privilege misuse, or suspicious queries may indicate unauthorized access or insider threats.
+
+MITRE ATT&CK Mapping
+- T1078 – Valid Accounts
+- T1213 – Data from Information Repositories
+
+Severity
+- Medium → Unusual query behavior
+- High → Sensitive data access anomalies
+- Critical → Mass database extraction activity
+
+Common Indicators
+- Off-hours database access
+- Large query results
+- Unusual admin account activity
+- Access from unauthorized systems
+- Excessive failed DB logins
+
+Log Sources
+- Database Audit Logs
+- SIEM Alerts
+- IAM Logs
+- DLP Solutions
+
+SOC Actions
+- Review database audit logs
+- Verify account permissions
+- Investigate abnormal queries
+- Identify accessed tables/data
+- Review source IP activity
+- Escalate if regulated data involved
+
+------------------------------------------------------------
+Incident Type: Malware Detected
+------------------------------------------------------------
+
+Confirmed malware execution, ransomware activity, trojan execution, or malicious binaries should be treated as high-risk incidents.
+
+MITRE ATT&CK Mapping
+- T1204 – User Execution
+- T1036 – Masquerading
+- T1055 – Process Injection
+
+Severity
+- High → Malware detection
+- Critical → Ransomware or worm activity
+
+Common Indicators
+- Malicious hash detection
+- Suspicious child processes
+- File encryption behavior
+- Unauthorized registry changes
+- Defender/EDR alerts
+
+Log Sources
+- EDR/XDR Platforms
+- Antivirus Logs
+- Sysmon
+- SIEM Alerts
+- Sandbox Reports
+
+SOC Actions
+- Isolate infected host immediately
+- Terminate malicious processes
+- Remove malware artifacts
+- Perform full endpoint scan
+- Block malicious hashes/IOCs
+- Escalate to Incident Response
+
+------------------------------------------------------------
+Incident Type: Privilege Escalation
+------------------------------------------------------------
+
+MITRE ATT&CK Mapping
+- T1548 – Abuse Elevation Control Mechanism
+- T1068 – Exploitation for Privilege Escalation
+
+SOC Actions
+- Review privileged account activity
+- Validate admin role assignments
+- Check token manipulation attempts
+- Investigate persistence artifacts
+- Disable compromised accounts
+
+------------------------------------------------------------
+Incident Type: SQL Injection Attempt
+------------------------------------------------------------
+
+MITRE ATT&CK Mapping
+- T1190 – Exploit Public-Facing Application
+
+SOC Actions
+- Block attacking IP
+- Review WAF logs
+- Identify vulnerable parameters
+- Validate database integrity
+- Coordinate with application owners
+
+------------------------------------------------------------
+Incident Type: Cross Site Scripting (XSS)
+------------------------------------------------------------
+
+MITRE ATT&CK Mapping
+- T1189 – Drive-by Compromise
+
+SOC Actions
+- Block malicious requests
+- Validate input sanitization
+- Review affected web pages
+- Monitor session hijacking attempts
+
+------------------------------------------------------------
+Incident Type: Large Data Transfer
+------------------------------------------------------------
+
+MITRE ATT&CK Mapping
+- T1567 – Exfiltration Over Web Service
+
+SOC Actions
+- Validate business justification
+- Review DLP alerts
+- Analyze transferred file types
+- Monitor destination endpoints
+- Escalate if sensitive data involved
+
+------------------------------------------------------------
+Incident Type: Brute Force Attempt
+------------------------------------------------------------
+
+MITRE ATT&CK Mapping
+- T1110 – Brute Force
+
+SOC Actions
+- Block source IPs
+- Review targeted accounts
+- Enforce MFA
+- Validate account lockout policy
+- Monitor for successful compromise
